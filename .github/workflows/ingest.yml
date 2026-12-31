@@ -1,14 +1,17 @@
 # Fanday Wikipedia ingest.
-#   daily    once a day at 10:00 UTC, all leagues
-#   gameday  every 3 hours, only pages with a game in the next 36 hours
-# Each call also keeps the free Supabase project active (the function reads the database).
+#   daily    all leagues
+#   gameday  only pages with a game in the next 36 hours
+# SCHEDULE PAUSED while Fanday is parked: manual runs only (Actions > ingest > Run workflow).
+# To resume, add this back under "on:" (the call step below still understands both times):
+#   schedule:
+#     - cron: '0 10 * * *'      # daily, 10:00 UTC
+#     - cron: '15 */3 * * *'    # gameday, every 3 hours
+# Before resuming: set the INGEST_SECRET secret, check the Supabase project is awake, then do one manual run and see it pass.
+# Each successful call also keeps the free Supabase project active; while paused, nothing here does.
 # Needs the repository secret INGEST_SECRET (same value as the Supabase function secret). Babar adds both.
 name: ingest
 
 on:
-  schedule:
-    - cron: '0 10 * * *'
-    - cron: '15 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
