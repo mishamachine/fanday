@@ -6,6 +6,7 @@
 #   schedule:
 #     - cron: '0 10 * * *'      # daily, 10:00 UTC
 #     - cron: '15 */3 * * *'    # gameday, every 3 hours
+# Before resuming: set the INGEST_SECRET secret, check the Supabase project is awake, then do one manual run and see it pass.
 # Each successful call also keeps the free Supabase project active; while paused, nothing here does.
 # Needs the repository secret INGEST_SECRET (same value as the Supabase function secret). Babar adds both.
 name: ingest
